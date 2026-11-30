@@ -21,7 +21,8 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] Backend health check (Flask + PostgreSQL)
 - [x] React client connected to the API
 - [x] Database of US counties, ZIP codes and county hazard risk (FEMA National Risk Index + Census data)
-- [ ] ZIP code search: ZIP → county + coordinates
+- [x] ZIP lookup API: ZIP → county + coordinates (`/api/location/<zip>`)
+- [ ] ZIP code search in the UI
 - [ ] Active weather alerts from the National Weather Service, color-coded by severity
 - [ ] County risk profile: top hazards from FEMA's National Risk Index
 - [ ] Disaster history: chart of FEMA disaster declarations by year and type
