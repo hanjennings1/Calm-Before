@@ -9,6 +9,7 @@ from models import db
 def app():
     """A Flask app wired to the test database, with fresh tables for each test."""
     app = create_app(TestConfig)
+    assert "calm_before_test" in app.config["SQLALCHEMY_DATABASE_URI"], "Tests must use the test database!"
     with app.app_context():
         db.create_all()
         yield app
