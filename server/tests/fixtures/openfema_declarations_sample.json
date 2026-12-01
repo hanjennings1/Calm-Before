@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "skip": 0,
+    "top": 1000,
+    "count": 0,
+    "entityname": "DisasterDeclarationsSummaries",
+    "version": "v2"
+  },
+  "DisasterDeclarationsSummaries": [
+    {
+      "disasterNumber": 9001,
+      "declarationType": "DR",
+      "declarationTitle": "SAMPLE HURRICANE",
+      "incidentType": "Hurricane",
+      "declarationDate": "2024-09-29T00:00:00.000Z",
+      "incidentBeginDate": "2024-09-24T00:00:00.000Z",
+      "incidentEndDate": "2024-10-02T00:00:00.000Z",
+      "designatedArea": "Statewide"
+    },
+    {
+      "disasterNumber": 9001,
+      "declarationType": "DR",
+      "declarationTitle": "SAMPLE HURRICANE",
+      "incidentType": "Hurricane",
+      "declarationDate": "2024-09-29T00:00:00.000Z",
+      "incidentBeginDate": "2024-09-24T00:00:00.000Z",
+      "incidentEndDate": "2024-10-02T00:00:00.000Z",
+      "designatedArea": "Greenville (County)"
+    },
+    {
+      "disasterNumber": 9002,
+      "declarationType": "EM",
+      "declarationTitle": "SAMPLE TROPICAL STORM",
+      "incidentType": "Tropical Storm",
+      "declarationDate": "2024-09-26T00:00:00.000Z",
+      "incidentBeginDate": "2024-09-24T00:00:00.000Z",
+      "incidentEndDate": "2024-10-02T00:00:00.000Z",
+      "designatedArea": "Greenville (County)"
+    },
+    {
+      "disasterNumber": 9003,
+      "declarationType": "EM",
+      "declarationTitle": "SAMPLE STATEWIDE EMERGENCY",
+      "incidentType": "Biological",
+      "declarationDate": "2020-03-13T00:00:00.000Z",
+      "incidentBeginDate": "2020-01-20T00:00:00.000Z",
+      "incidentEndDate": null,
+      "designatedArea": "Statewide"
+    }
+  ]
+}

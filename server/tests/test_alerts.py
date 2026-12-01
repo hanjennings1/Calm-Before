@@ -5,23 +5,9 @@ import pytest
 import requests
 
 from services import nws
+from tests.fakes import FakeResponse
 
 SAMPLE_FILE = Path(__file__).parent / "fixtures" / "nws_alerts_sample.json"
-
-
-class FakeResponse:
-    """Stands in for a requests.Response in tests."""
-
-    def __init__(self, payload, status_code=200):
-        self._payload = payload
-        self.status_code = status_code
-
-    def json(self):
-        return self._payload
-
-    def raise_for_status(self):
-        if self.status_code >= 400:
-            raise requests.HTTPError(f"{self.status_code} error")
 
 
 @pytest.fixture(autouse=True)
