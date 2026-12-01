@@ -2,11 +2,12 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_migrate import Migrate
 from sqlalchemy import text
-from routes.location import location_bp
-from routes.alerts import alerts_bp
+
 from config import Config
 from models import db
+from routes.alerts import alerts_bp
 from routes.counties import counties_bp
+from routes.location import location_bp
 
 migrate = Migrate()
 

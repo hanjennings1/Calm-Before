@@ -1,7 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
 
-# Consistent names for constraints (primary kets, foreign keys, etc)
+# Consistent names for constraints (primary keys, foreign keys, etc)
 # so Flask-Migrate can find and change them in later migrations:
 metadata = MetaData(naming_convention={
     "ix": "ix_%(column_0_label)s",
@@ -36,7 +36,7 @@ class County(db.Model):
         }
 
     def __repr__(self):
-        return f"<County {self.fips} {self.name}, {self.state}"
+        return f"<County {self.fips} {self.name}, {self.state}>"
 
 
 class Zip(db.Model):
@@ -63,7 +63,7 @@ class Zip(db.Model):
         }
 
     def __repr__(self):
-        return f"<Zip {self.code} ({self.lat}, {self.lon})"
+        return f"<Zip {self.code} ({self.lat}, {self.lon})>"
 
 
 class ZipCounty(db.Model):
