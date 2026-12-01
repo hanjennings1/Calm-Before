@@ -1,0 +1,38 @@
+"""County details from the FEMA National Risk Index."""
+
+import re
+
+from flask import Blueprint, jsonify
+from sqlalchemy import select
+from sqlalchemy.orm import joinedload
+
+from models import db, County, CountyRisk
+
+counties_bp = Blueprint("counties", __name__)
+
+FIPS_PATTERN = re.compile(r"^\d{5}$")       # exactly five digits, e.g. "45045"
+
+
+@counties_bp.get("/counties/<fips>/risk")
+def get_county_risk(fips):
+    # 400: not a 5-digit FIPS code
+    if not FIPS_PATTERN.match(fips):
+        return jsonify(error="County FIPS code must be exactly 5 digits."), 400
+
+    # 404: valid format, but no county exists
+    county = db.session.get(County, fips)
+    if county is None:
+        return jsonify(error=f"County {fips} not found."), 404
+
+    # 200: hazards that have a score, highest risk first
+    risks = db.session.scalars(
+        select(CountyRisk)
+        .options(joinedload(CountyRisk.hazard))         # load hazard names in the same query
+        .where(CountyRisk.county_fips == fips, CountyRisk.score.is_not(None))
+        .order_by(CountyRisk.score.desc())
+    ).all()
+
+    return jsonify(
+        county=county.to_dict(),
+        hazards=[risk.to_dict() for risk in risks],
+    ), 200

@@ -31,7 +31,7 @@ class County(db.Model):
             "fips": self.fips,
             "name": self.name,
             "state": self.state,
-            "risk_score": self.risk_score,
+            "risk_score": round(self.risk_score, 1) if self.risk_score is not None else None,
             "risk_rating": self.risk_rating,
         }
 
@@ -113,7 +113,7 @@ class CountyRisk(db.Model):
         return {
             "hazard_code": self.hazard_code,
             "hazard_name": self.hazard.name,
-            "score": self.score,
+            "score": round(self.score, 1) if self.score is not None else None,
             "rating": self.rating,
         }
 

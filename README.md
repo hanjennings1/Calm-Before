@@ -25,7 +25,8 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [ ] ZIP code search in the UI
 - [x] Active weather alerts API from the National Weather Service (`/api/alerts`)
 - [ ] Alert banner in the UI, color-coded by severity
-- [ ] County risk profile: top hazards from FEMA's National Risk Index
+- [x] County risk API: hazards ranked by FEMA National Risk Index score (`/api/counties/<fips>/risk`)
+- [ ] Risk profile cards in the UI
 - [ ] Disaster history: chart of FEMA disaster declarations by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
 - [ ] Map of the county with active alert areas
@@ -165,8 +166,9 @@ pytest -v
 | GET | `/api/health` | Checks that the API and database are reachable |
 | GET | `/api/location/<zip>` | ZIP coordinates and county (or counties), primary county first |
 | GET | `/api/alerts?lat=&lon=` | Active National Weather Service alerts for a point (cached 2 minutes) |
+| GET | `/api/counties/<fips>/risk` | A county's natural hazards from FEMA's National Risk Index, highest risk first |
 
-More endpoints are coming: location lookup, alerts, risk profile, disaster history and checklist.
+*More endpoints are coming: location lookup, alerts, risk profile, disaster history and checklist.*
 
 ---
 

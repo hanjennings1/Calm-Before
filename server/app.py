@@ -6,6 +6,7 @@ from routes.location import location_bp
 from routes.alerts import alerts_bp
 from config import Config
 from models import db
+from routes.counties import counties_bp
 
 migrate = Migrate()
 
@@ -20,6 +21,7 @@ def create_app(config_class=Config):
 
     app.register_blueprint(location_bp, url_prefix="/api")
     app.register_blueprint(alerts_bp, url_prefix="/api")
+    app.register_blueprint(counties_bp, url_prefix="/api")
 
     # Routes
     @app.get("/api/health")
