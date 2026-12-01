@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:sample.flood.1",
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-82.98, 34.60], [-82.90, 34.60], [-82.90, 34.68], [-82.98, 34.68], [-82.98, 34.60]]]
+      },
+      "properties": {
+        "id": "urn:oid:sample.flood.1",
+        "areaDesc": "Oconee, SC",
+        "effective": "2026-11-30T10:00:00-05:00",
+        "expires": "2026-11-30T22:00:00-05:00",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued November 30 at 10:00AM EST by NWS Greenville-Spartanburg SC",
+        "description": "SAMPLE DATA FOR TESTS. Heavy rain is causing flooding of creeks and low-lying areas.",
+        "instruction": "Turn around, don't drown when encountering flooded roads."
+      }
+    },
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:sample.winter.2",
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "id": "urn:oid:sample.winter.2",
+        "areaDesc": "Oconee Mountains, SC",
+        "effective": "2026-11-30T12:00:00-05:00",
+        "expires": "2026-12-01T06:00:00-05:00",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "event": "Winter Weather Advisory",
+        "headline": "Winter Weather Advisory issued November 30 at 12:00PM EST by NWS Greenville-Spartanburg SC",
+        "description": "SAMPLE DATA FOR TESTS. Mixed precipitation expected at higher elevations.",
+        "instruction": null
+      }
+    }
+  ]
+}

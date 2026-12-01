@@ -22,3 +22,7 @@ class TestConfig(Config):
     TESTING = True
 
     # Tests use the separate test database (Neon: calm_before_test)
+    SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL")
+
+    # Fixed value so tests (and CI) don't depend on .env
+    NWS_USER_AGENT = "(calm-before-tests, test@example.com)"
