@@ -27,7 +27,8 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [ ] Alert banner in the UI, color-coded by severity
 - [x] County risk API: hazards ranked by FEMA National Risk Index score (`/api/counties/<fips>/risk`)
 - [ ] Risk profile cards in the UI
-- [ ] Disaster history: chart of FEMA disaster declarations by year and type
+- [x] Disaster history API: FEMA declarations for a county (`/api/counties/<fips>/declarations`)
+- [ ] Disaster history chart in the UI, by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
 - [ ] Map of the county with active alert areas
 
@@ -167,8 +168,9 @@ pytest -v
 | GET | `/api/location/<zip>` | ZIP coordinates and county (or counties), primary county first |
 | GET | `/api/alerts?lat=&lon=` | Active National Weather Service alerts for a point (cached 2 minutes) |
 | GET | `/api/counties/<fips>/risk` | A county's natural hazards from FEMA's National Risk Index, highest risk first |
+| GET | `/api/counties/<fips>/declarations` | A county's federal disaster declarations from OpenFEMA, newest first (cached 24 hours) |
 
-*Coming next: disaster declaration history and the preparedness checklist.*
+*Coming next: the preparedness checklist.*
 
 
 ---
@@ -199,7 +201,7 @@ calm-before/
 
 - **Connecticut:** Connecticut ZIP codes don't yet show county risk or disaster history. In 2022, Connecticut replaced its counties with planning regions, and the Census ZIP-to-county file still uses the old counties. Weather alerts still work, because they use ZIP coordinates.
 - **ZIP codes vs. ZCTAs:** ZIP lookups use Census ZIP Code Tabulation Areas (ZCTAs), which match nearly all residential ZIP codes. PO-box-only and some business ZIP codes aren't included.
-- **Caching:** Weather alerts are cached in server memory for 2 minutes. The cache resets when the server restarts, and isn't shared if the server runs more than one worker process.
+- **Caching:** Weather alerts (2 minutes) and disaster declarations (24 hours) are cached in server memory. The cache resets when the server restarts, and isn't shared if the server runs more than one worker process.
 
 ---
 
