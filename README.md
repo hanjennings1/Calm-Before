@@ -168,7 +168,8 @@ pytest -v
 | GET | `/api/alerts?lat=&lon=` | Active National Weather Service alerts for a point (cached 2 minutes) |
 | GET | `/api/counties/<fips>/risk` | A county's natural hazards from FEMA's National Risk Index, highest risk first |
 
-*More endpoints are coming: location lookup, alerts, risk profile, disaster history and checklist.*
+*Coming next: disaster declaration history and the preparedness checklist.*
+
 
 ---
 
@@ -181,13 +182,14 @@ calm-before/
 │       ├── api.js       # All API calls
 │       └── App.jsx
 └── server/              # Flask API
-    ├── app.py           # App factory and routes
+    ├── app.py           # App factory: config, extensions, blueprints
     ├── config.py        # Config and TestConfig
     ├── models.py        # Database models
+    ├── routes/          # API endpoints (one blueprint per feature)
+    ├── services/        # External API clients (NWS, OpenFEMA) and caching
+    ├── scripts/         # Data import and seed scripts
     ├── migrations/      # Database migrations (Flask-Migrate)
     ├── data/raw/        # Downloaded data files (not committed)
-    ├── services/        # NWS and OpenFEMA clients, caching
-    ├── scripts/         # Data import and seed scripts
     └── tests/           # pytest tests
 ```
 
