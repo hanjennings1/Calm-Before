@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { getAlerts, getCountyRisk, getDeclarations, getLocation } from "./api";
 import AlertBanner from "./components/AlertBanner";
+import DisasterHistory from "./components/DisasterHistory";
 import LocationSummary from "./components/LocationSummary";
 import RiskCards from "./components/RiskCards";
 import SearchForm from "./components/SearchForm";
@@ -71,6 +72,7 @@ function App() {
         {status === "ready" && <LocationSummary location={location} />}
         {status === "ready" && <AlertBanner alerts={alerts} />}
         {status === "ready" && <RiskCards risk={risk} />}
+        {status === "ready" && <DisasterHistory declarations={declarations} />}
 
         <StatusFooter />
       </main>
