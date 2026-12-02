@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getAlerts, getCountyRisk, getDeclarations, getLocation } from "./api";
+import LocationSummary from "./components/LocationSummary";
 import SearchForm from "./components/SearchForm";
 import StatusFooter from "./components/StatusFooter";
 
@@ -64,6 +65,8 @@ function App() {
             {error}
           </p>
         )}
+
+        {status === "ready" && <LocationSummary location={location} />}
 
         {/* Temporary: raw results, replaced by components in the next steps */}
         {status === "ready" && (
