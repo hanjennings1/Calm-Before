@@ -70,6 +70,15 @@ All data comes from free, public US government sources:
 
 This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA.
 
+### How to read the risk cards
+
+Each hazard card shows two things from FEMA's National Risk Index:
+
+- **Score:** a percentile. "Higher risk than 96% of US counties" means the county's risk for that hazard is higher than 96% of all US counties.
+- **Rating:** FEMA's label for the risk level, from "Very Low" to "Very High."
+
+The two are calculated in different ways, so they don't always line up. A hazard with a higher score can have a lower rating than another hazard. Calm Before sorts hazards by score and shows the rating as FEMA publishes it. Hazards rated "Very Low," or with no rating, are left out of the top hazards.
+
 ---
 
 ## Getting started
