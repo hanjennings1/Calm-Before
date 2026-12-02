@@ -12,7 +12,7 @@ function App() {
 
   return (
     <main>
-      <h1>Calm Before</h1>
+      <h1 className="text-3xl font-bold text-sky-700">Calm Before</h1>
       <p>Know your local disaster risks and get ready before the storm.</p>
       <p>
         API status:{" "}
