@@ -72,23 +72,6 @@ function App() {
         {status === "ready" && <AlertBanner alerts={alerts} />}
         {status === "ready" && <RiskCards risk={risk} />}
 
-        {/* Temporary: raw results, replaced by components in the next steps */}
-        {status === "ready" && (
-          <pre className="mt-6 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">
-            {JSON.stringify(
-              {
-                zip: location.zip,
-                county: location.primary_county?.name ?? "none",
-                alerts: alerts.error ?? `${alerts.data.count} active`,
-                topHazard: risk.data?.hazards[0]?.hazard_name ?? risk.error ?? "none",
-                declarations: declarations.data?.count ?? declarations.error ?? "none",
-              },
-              null,
-              2,
-            )}
-          </pre>
-        )}
-
         <StatusFooter />
       </main>
     </div>
