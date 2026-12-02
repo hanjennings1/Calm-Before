@@ -55,7 +55,7 @@ function AlertBanner({ alerts }) {
               <details
                 className={`rounded-lg border px-4 py-3 ${SEVERITY_STYLES[alert.severity] ?? SEVERITY_STYLES.Unknown}`}
               >
-                <summary className="cursor-pointer">
+                <summary className="cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                   <span className="font-semibold">{alert.event}</span>
                   <span className="ml-2 rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide">
                     {alert.severity}
