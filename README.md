@@ -22,11 +22,11 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] React client connected to the API
 - [x] Database of US counties, ZIP codes and county hazard risk (FEMA National Risk Index + Census data)
 - [x] ZIP lookup API: ZIP → county + coordinates (`/api/location/<zip>`)
-- [ ] ZIP code search in the UI
+- [x] ZIP code search in the UI
 - [x] Active weather alerts API from the National Weather Service (`/api/alerts`)
-- [ ] Alert banner in the UI, color-coded by severity
+- [x] Alert banner in the UI, color-coded by severity
 - [x] County risk API: hazards ranked by FEMA National Risk Index score (`/api/counties/<fips>/risk`)
-- [ ] Risk profile cards in the UI
+- [x] Risk profile cards in the UI
 - [x] Disaster history API: FEMA declarations for a county (`/api/counties/<fips>/declarations`)
 - [ ] Disaster history chart in the UI, by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
@@ -46,7 +46,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | React (Vite) |
+| Frontend | React (Vite), Tailwind CSS |
 | Backend | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-CORS |
 | Database | PostgreSQL (Neon) |
 | Testing | pytest |
