@@ -28,7 +28,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] County risk API: hazards ranked by FEMA National Risk Index score (`/api/counties/<fips>/risk`)
 - [x] Risk profile cards in the UI
 - [x] Disaster history API: FEMA declarations for a county (`/api/counties/<fips>/declarations`)
-- [ ] Disaster history chart in the UI, by year and type
+- [x] Disaster history chart in the UI, by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
 - [ ] Map of the county with active alert areas
 
@@ -52,7 +52,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 | Testing | pytest |
 | Hosting | Render (planned) |
 
-Planned additions: React Router, Leaflet (maps), Recharts (charts), GitHub Actions (CI).
+Planned additions: React Router, Leaflet (maps), GitHub Actions (CI).
 
 ---
 
