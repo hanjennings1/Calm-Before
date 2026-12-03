@@ -30,7 +30,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] Disaster history API: FEMA declarations for a county (`/api/counties/<fips>/declarations`)
 - [x] Disaster history chart in the UI, by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
-- [ ] Map of the county with active alert areas
+- [x] Map of the county with active alert areas
 
 ### Planned
 
@@ -46,13 +46,13 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | React (Vite), Tailwind CSS |
+| Frontend | React (Vite), Tailwind CSS, Leaflet (react-leaflet) |
 | Backend | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-CORS |
 | Database | PostgreSQL (Neon) |
 | Testing | pytest |
 | Hosting | Render (planned) |
 
-Planned additions: React Router, Leaflet (maps), GitHub Actions (CI).
+Planned additions: React Router, GitHub Actions (CI).
 
 ---
 
@@ -67,6 +67,7 @@ All data comes from free, public US government sources:
 | [FEMA National Risk Index](https://www.fema.gov/about/openfema/data-sets/national-risk-index-data) v1.20 (December 2025) | County-level natural hazard risk for 18 hazards |
 | US Census Bureau [ZCTA-to-County Relationship File](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) (2020) and [Gazetteer Files](https://www.census.gov/data/data-tools/gazetteer.html) (2024) | Mapping ZIP codes to counties and coordinates |
 | [Ready.gov](https://www.ready.gov) | Preparedness checklist guidance |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Map tiles |
 
 This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA.
 

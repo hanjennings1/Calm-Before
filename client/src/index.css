@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Soften the OpenStreetMap tiles to match the calm palette */
+.map-tiles-muted {
+  filter: grayscale(0.6) sepia(0.2) brightness(1.04);
+}
