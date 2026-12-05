@@ -1,10 +1,37 @@
 # Calm Before
 
+[![CI](https://github.com/hanjennings1/Calm-Before/actions/workflows/ci.yml/badge.svg)](https://github.com/hanjennings1/Calm-Before/actions/workflows/ci.yml)
+
 Know your local disaster risks and get ready before the storm.
 
-> 🚧 **In progress.** MVP target: December 2026. This README grows as features ship.
+**Live site:** https://calm-before.onrender.com
+
+> Hosted on Render's free tier, so the first search after a quiet period can take 30–60 seconds while the server wakes up.
+
+> 🚧 **In progress.** The MVP is live. Next up: the preparedness checklist and a redesign. This README grows as features ship.
 
 Calm Before is a full-stack web app. Enter a US ZIP code to see active weather alerts, your county's biggest natural hazards, its history of federal disaster declarations, and a preparedness checklist built for the risks where you live.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><b>Active alerts and top hazards</b><br>ZIP 04737, Aroostook County, ME</td>
+    <td align="center"><b>Disaster history and map</b></td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/screenshots/results.png">
+        <img src="docs/screenshots/results.png" height="400" alt="Search results showing a winter weather advisory and the county's top natural hazards">
+      </a>
+    </td>
+    <td valign="top">
+      <a href="docs/screenshots/history-map.png">
+        <img src="docs/screenshots/history-map.png" height="400" alt="Federal disaster declarations by type, recent declarations, and a map of the area">
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -49,10 +76,10 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 | Frontend | React (Vite), Tailwind CSS, Leaflet (react-leaflet) |
 | Backend | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-CORS |
 | Database | PostgreSQL (Neon) |
-| Testing | pytest |
-| Hosting | Render (planned) |
+| Testing | pytest, GitHub Actions (CI) |
+| Hosting | Render |
 
-Planned additions: React Router, GitHub Actions (CI).
+Planned additions: React Router.
 
 ---
 
@@ -93,8 +120,8 @@ The two are calculated in different ways, so they don't always line up. A hazard
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/hanjennings1/calm-before.git
-cd calm-before
+git clone https://github.com/hanjennings1/Calm-Before.git
+cd Calm-Before
 ```
 
 ### 2. Set up the backend
@@ -168,6 +195,8 @@ From `server/`:
 pytest -v
 ```
 
+GitHub Actions also runs the tests, the frontend lint and the frontend build on every pull request and every push to `main`.
+
 ---
 
 ## API
@@ -182,13 +211,13 @@ pytest -v
 
 *Coming next: the preparedness checklist.*
 
-
 ---
 
 ## Project structure
 
 ```
 calm-before/
+├── .github/workflows/   # GitHub Actions CI
 ├── client/              # React (Vite) frontend
 │   └── src/
 │       ├── api.js       # All API calls
@@ -212,6 +241,7 @@ calm-before/
 - **Connecticut:** Connecticut ZIP codes don't yet show county risk or disaster history. In 2022, Connecticut replaced its counties with planning regions, and the Census ZIP-to-county file still uses the old counties. Weather alerts still work, because they use ZIP coordinates.
 - **ZIP codes vs. ZCTAs:** ZIP lookups use Census ZIP Code Tabulation Areas (ZCTAs), which match nearly all residential ZIP codes. PO-box-only and some business ZIP codes aren't included.
 - **Caching:** Weather alerts (2 minutes) and disaster declarations (24 hours) are cached in server memory. The cache resets when the server restarts, and isn't shared if the server runs more than one worker process.
+- **Map alert areas:** The map only draws alerts that come with their own shape, like tornado and severe thunderstorm warnings. Zone-wide alerts, such as winter weather advisories, are still listed in the alert banner but aren't drawn on the map yet.
 
 ---
 
