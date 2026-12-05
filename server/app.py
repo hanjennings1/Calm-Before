@@ -18,7 +18,7 @@ def create_app(config_class=Config):
     # Extensions
     db.init_app(app)
     migrate.init_app(app, db)
-    CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173"]}})
+    CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
 
     app.register_blueprint(location_bp, url_prefix="/api")
     app.register_blueprint(alerts_bp, url_prefix="/api")

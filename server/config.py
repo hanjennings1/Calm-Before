@@ -18,6 +18,9 @@ class Config:
     # Required by the National Weather Service API
     NWS_USER_AGENT = os.environ.get("NWS_USER_AGENT")
 
+    # Front-end addresses allowed to call the API (comma-separated in production)
+    CORS_ORIGINS = (os.environ.get("CORS_ORIGINS") or "http://localhost:5173").split(",")
+
 class TestConfig(Config):
     TESTING = True
 
