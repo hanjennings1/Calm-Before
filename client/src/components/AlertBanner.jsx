@@ -1,10 +1,11 @@
-// Full class names (not built from pieces) so Tailwind includes them
+// Full class names (not built from pieces) so Tailwind includes them.
+// Severity colors are reserved for alerts: the left border and badge carry the severity.
 const SEVERITY_STYLES = {
-  Extreme: "border-red-300 bg-red-50 text-red-900",
-  Severe: "border-orange-300 bg-orange-50 text-orange-900",
-  Moderate: "border-amber-300 bg-amber-50 text-amber-900",
-  Minor: "border-sky-300 bg-sky-50 text-sky-900",
-  Unknown: "border-slate-300 bg-slate-50 text-slate-900",
+  Extreme: { border: "border-l-red-700", badge: "bg-red-100 text-red-900" },
+  Severe: { border: "border-l-orange-600", badge: "bg-orange-100 text-orange-900" },
+  Moderate: { border: "border-l-amber-500", badge: "bg-amber-100 text-amber-900" },
+  Minor: { border: "border-l-sky-600", badge: "bg-sky-100 text-sky-900" },
+  Unknown: { border: "border-l-line-strong", badge: "bg-sand text-ink" },
 };
 
 const SEVERITY_ORDER = ["Extreme", "Severe", "Moderate", "Minor", "Unknown"];
@@ -24,12 +25,20 @@ function formatTime(isoString) {
   });
 }
 
+function SectionHeading() {
+  return (
+    <h2 id="alerts-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
+      Weather alerts
+    </h2>
+  );
+}
+
 function AlertBanner({ alerts }) {
   if (alerts.error) {
     return (
       <section aria-labelledby="alerts-heading" className="mt-8">
-        <h2 id="alerts-heading" className="text-xl font-semibold">Weather alerts</h2>
-        <p className="mt-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-700">
+        <SectionHeading />
+        <p className="mt-2 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
           Weather alerts are unavailable right now. Check weather.gov for the latest.
         </p>
       </section>
@@ -42,42 +51,57 @@ function AlertBanner({ alerts }) {
 
   return (
     <section aria-labelledby="alerts-heading" className="mt-8">
-      <h2 id="alerts-heading" className="text-xl font-semibold">Weather alerts</h2>
+      <SectionHeading />
 
       {sorted.length === 0 ? (
-        <p className="mt-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-900">
+        <p className="mt-2 rounded-lg border border-l-4 border-line-strong border-l-sage bg-card px-4 py-3 text-ink">
           No active weather alerts for this area right now.
         </p>
       ) : (
         <ul className="mt-2 space-y-2">
-          {sorted.map((alert) => (
-            <li key={alert.id}>
-              <details
-                className={`rounded-lg border px-4 py-3 ${SEVERITY_STYLES[alert.severity] ?? SEVERITY_STYLES.Unknown}`}
-              >
-                <summary className="cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                  <span className="font-semibold">{alert.event}</span>
-                  <span className="ml-2 rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide">
-                    {alert.severity}
-                  </span>
-                  {alert.expires && (
-                    <span className="mt-1 block text-sm">Until {formatTime(alert.expires)}</span>
-                  )}
-                </summary>
+          {sorted.map((alert) => {
+            const style = SEVERITY_STYLES[alert.severity] ?? SEVERITY_STYLES.Unknown;
+            return (
+              <li key={alert.id}>
+                <details
+                  className={`group rounded-lg border border-l-4 border-line-strong ${style.border} bg-card px-4 py-3 text-ink`}
+                >
+                  <summary className="flex cursor-pointer list-none items-start gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-forest [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 text-ink-muted transition-transform group-open:rotate-90"
+                    >
+                      ▸
+                    </span>
+                    <span>
+                      <span className="font-semibold">{alert.event}</span>
+                      <span
+                        className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${style.badge}`}
+                      >
+                        {alert.severity}
+                      </span>
+                      {alert.expires && (
+                        <span className="mt-1 block text-sm text-ink-muted">
+                          Until {formatTime(alert.expires)}
+                        </span>
+                      )}
+                    </span>
+                  </summary>
 
-                <div className="mt-3 space-y-3 text-sm">
-                  {alert.instruction && (
-                    <div>
-                      <h3 className="font-semibold">What to do</h3>
-                      <p className="whitespace-pre-line">{alert.instruction}</p>
-                    </div>
-                  )}
-                  {alert.description && <p className="whitespace-pre-line">{alert.description}</p>}
-                  {alert.area && <p className="text-xs opacity-80">Area: {alert.area}</p>}
-                </div>
-              </details>
-            </li>
-          ))}
+                  <div className="mt-3 space-y-3 pl-5 text-sm">
+                    {alert.instruction && (
+                      <div className="rounded-md bg-sand px-3 py-2">
+                        <h3 className="font-semibold text-forest">What to do</h3>
+                        <p className="mt-1 whitespace-pre-line">{alert.instruction}</p>
+                      </div>
+                    )}
+                    {alert.description && <p className="whitespace-pre-line">{alert.description}</p>}
+                    {alert.area && <p className="text-xs text-ink-muted">Area: {alert.area}</p>}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
