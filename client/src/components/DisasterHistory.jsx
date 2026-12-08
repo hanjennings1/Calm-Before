@@ -53,8 +53,10 @@ function DisasterHistory({ declarations }) {
   if (declarations.error) {
     return (
       <section aria-labelledby="history-heading" className="mt-8">
-        <h2 id="history-heading" className="text-xl font-semibold">Disaster history</h2>
-        <p className="mt-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-700">
+        <h2 id="history-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
+          Disaster history
+        </h2>
+        <p className="mt-2 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
           Disaster history is unavailable right now. Please try again later.
         </p>
       </section>
@@ -66,8 +68,10 @@ function DisasterHistory({ declarations }) {
   if (list.length === 0) {
     return (
       <section aria-labelledby="history-heading" className="mt-8">
-        <h2 id="history-heading" className="text-xl font-semibold">Disaster history</h2>
-        <p className="mt-2 text-slate-600">No federal disaster declarations on record for this county.</p>
+        <h2 id="history-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
+          Disaster history
+        </h2>
+        <p className="mt-2 text-ink-muted">No federal disaster declarations on record for this county.</p>
       </section>
     );
   }
@@ -79,15 +83,17 @@ function DisasterHistory({ declarations }) {
 
   return (
     <section aria-labelledby="history-heading" className="mt-8">
-      <h2 id="history-heading" className="text-xl font-semibold">Disaster history</h2>
-      <p className="mt-1 text-slate-600">
+      <h2 id="history-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
+        Disaster history
+      </h2>
+      <p className="mt-1 text-ink-muted">
         {list.length} federal disaster declarations since {earliestYear}. Most common:{" "}
         {rows[0].type} ({rows[0].count}).
       </p>
 
       <div className="mt-4 grid gap-8 md:grid-cols-2">
         <div>
-          <h3 className="text-sm font-semibold text-slate-700">By type</h3>
+          <h3 className="text-sm font-semibold text-ink">By type</h3>
           <ul className="mt-3 space-y-2">
             {rows.map((row) => (
               <li
@@ -95,28 +101,28 @@ function DisasterHistory({ declarations }) {
                 title={`${row.type}: ${row.count} declaration${row.count === 1 ? "" : "s"}`}
                 className="grid grid-cols-[9rem_1fr_2rem] items-center gap-3 text-sm"
               >
-                <span className="truncate text-slate-700">{row.type}</span>
+                <span className="truncate text-ink">{row.type}</span>
                 <span className="h-4" aria-hidden="true">
                   <span
-                    className="block h-4 rounded-r bg-sky-600"
+                    className="block h-4 rounded-r bg-forest"
                     style={{ width: `${(row.count / maxCount) * 100}%` }}
                   />
                 </span>
-                <span className="text-right font-medium text-slate-900">{row.count}</span>
+                <span className="text-right font-medium text-ink">{row.count}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-slate-700">Most recent</h3>
-          <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+          <h3 className="text-sm font-semibold text-ink">Most recent</h3>
+          <ul className="mt-3 divide-y divide-line rounded-lg border border-line-strong bg-card">
             {recent.map((item) => (
               <li key={item.disaster_number} className="px-4 py-2 text-sm">
-                <p className="font-medium text-slate-900">
+                <p className="font-medium text-ink">
                   {toTitleCase(item.title ?? item.incident_type ?? "Declaration")}
                 </p>
-                <p className="text-slate-600">
+                <p className="text-ink-muted">
                   {formatMonthYear(item.declared)} · {TYPE_LABELS[item.type] ?? item.type}
                 </p>
               </li>
@@ -125,7 +131,7 @@ function DisasterHistory({ declarations }) {
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-ink-muted">
         Source: OpenFEMA disaster declarations. Includes statewide declarations.
       </p>
     </section>
