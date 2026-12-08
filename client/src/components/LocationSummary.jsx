@@ -4,12 +4,12 @@ function LocationSummary({ location }) {
 
   return (
     <section aria-labelledby="location-heading" className="mt-8">
-      <h2 id="location-heading" className="text-2xl font-semibold">
+      <h2 id="location-heading" className="font-display text-4xl font-bold tracking-wide text-forest">
         {primary ? `${primary.name}, ${primary.state}` : `ZIP ${zip}`}
       </h2>
 
       {primary && (
-        <p className="mt-1 text-slate-600">
+        <p className="mt-1 text-ink-muted">
           ZIP {zip}
           {others.length > 0 && (
             <>
@@ -21,7 +21,7 @@ function LocationSummary({ location }) {
       )}
 
       {!primary && (
-        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
+        <p className="mt-3 rounded-lg border border-line-strong bg-sand px-4 py-3 text-ink">
           County risk and disaster history aren't available for this ZIP code yet.
           Weather alerts below still apply.
         </p>
