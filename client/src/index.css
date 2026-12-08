@@ -1,6 +1,36 @@
 @import "tailwindcss";
 
-/* Soften the OpenStreetMap tiles to match the calm palette */
+@theme {
+  /* Surfaces */
+  --color-paper: #F4EFDF;        /* page background */
+  --color-card: #FAF6E9;         /* cards and panels */
+  --color-sand: #E7E1CB;         /* inputs, subtle fills */
+
+  /* Greens */
+  --color-forest: #344C3D;       /* headings, primary brand */
+  --color-forest-deep: #2C4436;  /* header bar, hover on forest */
+  --color-sage: #889478;         /* secondary accents, chart bars */
+
+  /* Rusts */
+  --color-rust: #A34D30;         /* accent highlights */
+  --color-rust-button: #99462D;  /* buttons */
+  --color-rust-link: #8D402A;    /* links (darker for contrast) */
+
+  /* Text */
+  --color-ink: #303F31;          /* body text */
+  --color-ink-muted: #625D4D;    /* secondary text, captions */
+
+  /* Borders */
+  --color-line: #C8BEA6;         /* light dividers */
+  --color-line-strong: #B8B49F;  /* card and input borders */
+
+    /* Fonts */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+}
+
+/* Mute OpenStreetMap tiles so they don't compete with the data */
 .map-tiles-muted {
   filter: grayscale(0.6) sepia(0.2) brightness(1.04);
 }
