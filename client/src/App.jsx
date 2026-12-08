@@ -53,15 +53,19 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <main className="mx-auto max-w-4xl px-4 py-8">
-        <header className="mb-8">
-          <h1 className="text-3xl font-bold text-sky-700">Calm Before</h1>
-          <p className="mt-1 text-slate-600">
+    <div className="min-h-screen bg-paper text-ink">
+      <header className="bg-forest-deep text-paper">
+        <div className="mx-auto max-w-4xl px-4 py-8">
+          <h1 className="font-display text-5xl font-bold tracking-wide">
+            Calm Before
+          </h1>
+          <p className="mt-1 font-serif text-lg italic text-sand">
             Know your local disaster risks and get ready before the storm.
           </p>
-        </header>
+        </div>
+      </header>
 
+      <main className="mx-auto max-w-4xl px-4 py-8">
         <SearchForm onSearch={handleSearch} isLoading={status === "loading"} />
 
         {status === "error" && (
