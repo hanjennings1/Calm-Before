@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getAlerts, getCountyRisk, getDeclarations, getLocation } from "./api";
 import AlertBanner from "./components/AlertBanner";
 import DisasterHistory from "./components/DisasterHistory";
+import Landing from "./components/Landing";
 import LocationMap from "./components/LocationMap";
 import LocationSummary from "./components/LocationSummary";
 import RiskCards from "./components/RiskCards";
@@ -119,6 +120,8 @@ function App() {
             {error}
           </p>
         )}
+
+        {status === "idle" && <Landing onPick={handleSearch} />}
 
         {status === "ready" && (
           <>
