@@ -15,7 +15,7 @@ const ZONE_COLORS = {
 const DEFAULT_ZONE_COLOR = "#625D4D";   // ink-muted
 
 // Leaflet draws with SVG attributes, not Tailwind classes, so these are hex values
-const MARKER_STYLE = { color: "#FAF6E9", weight: 2, fillColor: "#2C4436", fillOpacity: 1 };  // card ring, forest-deep fill
+const MARKER_STYLE = { color: "#FAF6E9", weight: 2, fillColor: "#4A2E3F", fillOpacity: 1 };  // card ring, forest fill
 
 function zoneStyle(severity) {
     const color = ZONE_COLORS[severity] ?? DEFAULT_ZONE_COLOR;
