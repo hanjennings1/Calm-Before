@@ -16,7 +16,7 @@ Calm Before is a full-stack web app. Enter a US ZIP code to see active weather a
 
 <table>
   <tr>
-    <td align="center"><b>Active alerts and top hazards</b><br>ZIP 04737, Aroostook County, ME</td>
+<td align="center"><b>Top hazards and alerts</b><br>ZIP 29605, Greenville County, SC</td>
     <td align="center"><b>Disaster history and map</b></td>
   </tr>
   <tr>
@@ -58,6 +58,8 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] Disaster history chart in the UI, by year and type
 - [ ] Preparedness checklist tailored to the county's top hazards
 - [x] Map of the county with active alert areas
+- [x] Shareable links: the searched ZIP is kept in the URL (`?zip=29605`)
+- [x] Disaster history filter: all time or the last 10 years
 
 ### Planned
 
