@@ -1,3 +1,31 @@
+import {
+    Activity, CloudHail, CloudRainWind, CloudSnow, Droplets, Flame, Mountain,
+    MountainSnow, Snowflake, Sun, ThermometerSnowflake, ThermometerSun, Tornado,
+    TriangleAlert, Waves, WavesArrowUp, Wind, Zap,
+} from "lucide-react";
+
+// One icon per FEMA National Risk Index hazard code
+const HAZARD_ICONS = {
+    AVLN: MountainSnow,          // Avalanche
+    CFLD: Waves,                 // Coastal flooding
+    CWAV: ThermometerSnowflake,  // Cold wave
+    DRGT: Sun,                   // Drought
+    ERQK: Activity,              // Earthquake
+    HAIL: CloudHail,             // Hail
+    HWAV: ThermometerSun,        // Heat wave
+    HRCN: CloudRainWind,         // Hurricane
+    ISTM: Snowflake,             // Ice storm
+    LNDS: Mountain,              // Landslide
+    LTNG: Zap,                   // Lightning
+    IFLD: Droplets,              // Inland flooding
+    SWND: Wind,                  // Strong wind
+    TRND: Tornado,               // Tornado
+    TSUN: WavesArrowUp,          // Tsunami
+    WFIR: Flame,                 // Wildfire
+    WNTW: CloudSnow,             // Winter weather
+};
+
+
 // FEMA's ratings, lowest to highest: the meter fills this many of 5 steps
 const RATING_LEVELS = {
     "Very Low": 1,
@@ -30,6 +58,15 @@ function RatingMeter({ rating }) {
                 />
             ))}
         </div>
+    );
+}
+
+function HazardIcon({ code }) {
+    const Icon = HAZARD_ICONS[code] ?? TriangleAlert;
+    return (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-forest">
+            <Icon size={18} strokeWidth={2} aria-hidden="true" />
+        </span>
     );
 }
 
@@ -74,8 +111,10 @@ function RiskCards({ risk }) {
                         <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
                             #{index + 1}
                         </p>
-                        <h3 className="text-lg font-semibold text-forest">{hazard.hazard_name}</h3>
-                        <p className="mt-1 text-sm font-semibold text-rust-link">
+                        <div className="flex items-center gap-2">
+                            <HazardIcon code={hazard.hazard_code} />
+                            <h3 className="text-lg font-semibold text-forest">{hazard.hazard_name}</h3>
+                        </div>                        <p className="mt-1 text-sm font-semibold text-rust-link">
                             {hazard.rating ?? "No rating"}
                         </p>
                         <RatingMeter rating={hazard.rating} />
