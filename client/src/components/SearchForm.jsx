@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-function SearchForm({ onSearch, isLoading }) {
-    const [zip, setZip] = useState("");
+function SearchForm({ onSearch, isLoading, initialZip = "" }) {
+    const [zip, setZip] = useState(initialZip);
     const isValid = /^\d{5}$/.test(zip);
 
     function handleChange(event) {
