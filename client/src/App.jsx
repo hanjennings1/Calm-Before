@@ -54,7 +54,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="bg-forest-deep text-paper">
+      <header className="bg-aubergine text-paper">
         <div className="mx-auto max-w-4xl px-4 py-8">
           <h1 className="font-display text-5xl font-bold tracking-wide">
             Calm Before
