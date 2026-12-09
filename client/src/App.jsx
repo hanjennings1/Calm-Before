@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getAlerts, getCountyRisk, getDeclarations, getLocation } from "./api";
 import AlertBanner from "./components/AlertBanner";
 import DisasterHistory from "./components/DisasterHistory";
@@ -15,41 +15,82 @@ function toSection(result) {
     : { data: null, error: result.reason.message };
 }
 
+/** The ?zip= value from the address bar, or null if it's missing or not 5 digits. */
+function readZipFromUrl() {
+  const zip = new URLSearchParams(window.location.search).get("zip");
+  return /^\d{5}$/.test(zip ?? "") ? zip : null;
+}
+
+/** Fetch everything for one ZIP. Throws if the ZIP lookup itself fails. */
+async function fetchDashboard(zip) {
+  // 1. ZIP -> coordinates and county (everything else depends on this)
+  const place = await getLocation(zip);
+
+  // 2. Alerts, risk and history at the same time
+  const fips = place.primary_county?.fips;
+  const [alertsResult, riskResult, historyResult] = await Promise.allSettled([
+    getAlerts(place.lat, place.lon),
+    fips ? getCountyRisk(fips) : Promise.resolve(null),
+    fips ? getDeclarations(fips) : Promise.resolve(null),
+  ]);
+
+  return {
+    location: place,
+    alerts: toSection(alertsResult),
+    risk: toSection(riskResult),
+    declarations: toSection(historyResult),
+  };
+}
+
 function App() {
-  const [status, setStatus] = useState("idle");       // idle | loading | ready | error
+  const [searchedZip, setSearchedZip] = useState(readZipFromUrl);
+  const [status, setStatus] = useState(searchedZip ? "loading" : "idle");  // idle | loading | ready | error
   const [error, setError] = useState(null);
-  const [location, setLocation] = useState(null);
-  const [alerts, setAlerts] = useState(null);         // each section: { data, error }
-  const [risk, setRisk] = useState(null);
-  const [declarations, setDeclarations] = useState(null);
+  const [dashboard, setDashboard] = useState(null);   // { location, alerts, risk, declarations }
 
-  async function handleSearch(zip) {
-    setStatus("loading");
-    setError(null);
+  // Whenever the ZIP changes, fetch its data. State is only set when the data arrives.
+  useEffect(() => {
+    if (!searchedZip) return;
 
-    // 1. ZIP -> coordinates and county (everything else depends on this)
-    let place;
-    try {
-      place = await getLocation(zip);
-    } catch (err) {
-      setError(err.message);
-      setStatus("error");
-      return;
+    let ignore = false;     // set to true if a newer ZIP replaces this one mid-fetch
+    fetchDashboard(searchedZip).then(
+      (data) => {
+        if (ignore) return;
+        setDashboard(data);
+        setStatus("ready");
+      },
+      (err) => {
+        if (ignore) return;
+        setError(err.message);
+        setStatus("error");
+      },
+    );
+
+    return () => {
+      ignore = true;
+    };
+  }, [searchedZip]);
+
+  // Back and Forward buttons: switch to whatever ZIP the URL now has
+  useEffect(() => {
+    function handlePopState() {
+      const zip = readZipFromUrl();
+      setSearchedZip(zip);
+      setError(null);
+      setStatus(zip ? "loading" : "idle");
     }
 
-    // 2. Alerts, risk and history at the same time
-    const fips = place.primary_county?.fips;
-    const [alertsResult, riskResult, historyResult] = await Promise.allSettled([
-      getAlerts(place.lat, place.lon),
-      fips ? getCountyRisk(fips) : Promise.resolve(null),
-      fips ? getDeclarations(fips) : Promise.resolve(null),
-    ]);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
-    setLocation(place);
-    setAlerts(toSection(alertsResult));
-    setRisk(toSection(riskResult));
-    setDeclarations(toSection(historyResult));
-    setStatus("ready");
+  // A new search from the form
+  function handleSearch(zip) {
+    if (zip === searchedZip) return;      // already showing (or loading) this ZIP
+    setSearchedZip(zip);
+    setError(null);
+    setStatus("loading");
+    window.history.pushState(null, "", `?zip=${zip}`);
   }
 
   return (
@@ -66,7 +107,12 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <SearchForm onSearch={handleSearch} isLoading={status === "loading"} />
+        <SearchForm
+          key={searchedZip ?? "empty"}
+          initialZip={searchedZip ?? ""}
+          onSearch={handleSearch}
+          isLoading={status === "loading"}
+        />
 
         {status === "error" && (
           <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
@@ -74,11 +120,15 @@ function App() {
           </p>
         )}
 
-        {status === "ready" && <LocationSummary location={location} />}
-        {status === "ready" && <AlertBanner alerts={alerts} />}
-        {status === "ready" && <RiskCards risk={risk} />}
-        {status === "ready" && <DisasterHistory declarations={declarations} />}
-        {status === "ready" && <LocationMap location={location} alerts={alerts} />}
+        {status === "ready" && (
+          <>
+            <LocationSummary location={dashboard.location} />
+            <AlertBanner alerts={dashboard.alerts} />
+            <RiskCards risk={dashboard.risk} />
+            <DisasterHistory declarations={dashboard.declarations} />
+            <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
+          </>
+        )}
 
         <StatusFooter />
       </main>
