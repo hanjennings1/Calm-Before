@@ -8,7 +8,7 @@ Know your local disaster risks and get ready before the storm.
 
 > Hosted on Render's free tier, so the first search after a quiet period can take 30–60 seconds while the server wakes up.
 
-> 🚧 **In progress.** The MVP is live. Next up: the preparedness checklist and a redesign. This README grows as features ship.
+> ✅ **MVP complete.** Next up: accounts and saved locations. This README grows as features ship.
 
 Calm Before is a full-stack web app. Enter a US ZIP code to see active weather alerts, your county's biggest natural hazards, its history of federal disaster declarations, and a preparedness checklist built for the risks where you live.
 
@@ -16,18 +16,18 @@ Calm Before is a full-stack web app. Enter a US ZIP code to see active weather a
 
 <table>
   <tr>
-<td align="center"><b>Top hazards and alerts</b><br>ZIP 29605, Greenville County, SC</td>
-    <td align="center"><b>Disaster history and map</b></td>
+    <td align="center"><b>Your local field guide</b><br>ZIP 59427, Glacier County, MT</td>
+    <td align="center"><b>Looking back, bearings and checklist</b></td>
   </tr>
   <tr>
     <td valign="top">
       <a href="docs/screenshots/results.png">
-        <img src="docs/screenshots/results.png" height="400" alt="Search results showing a winter weather advisory and the county's top natural hazards">
+        <img src="docs/screenshots/results.png" height="360" alt="Glacier County, Montana: two high wind warnings and the county's top three natural hazards">
       </a>
     </td>
     <td valign="top">
       <a href="docs/screenshots/history-map.png">
-        <img src="docs/screenshots/history-map.png" height="400" alt="Federal disaster declarations by type, recent declarations, and a map of the area">
+        <img src="docs/screenshots/history-map.png" height="360" alt="Disaster declarations from the last 10 years, a map of the area, and the preparedness checklist">
       </a>
     </td>
   </tr>
@@ -56,7 +56,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 - [x] Risk profile cards in the UI
 - [x] Disaster history API: FEMA declarations for a county (`/api/counties/<fips>/declarations`)
 - [x] Disaster history chart in the UI, by year and type
-- [ ] Preparedness checklist tailored to the county's top hazards
+- [x] Preparedness checklist tailored to the county's top hazards
 - [x] Map of the county with active alert areas
 - [x] Shareable links: the searched ZIP is kept in the URL (`?zip=29605`)
 - [x] Disaster history filter: all time or the last 10 years
@@ -75,7 +75,7 @@ In September 2024, Hurricane Helene hit Upstate South Carolina, where I was livi
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | React (Vite), Tailwind CSS, Leaflet (react-leaflet) |
+| Frontend | React (Vite), Tailwind CSS, Leaflet (react-leaflet), Lucide icons |
 | Backend | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-CORS |
 | Database | PostgreSQL (Neon) |
 | Testing | pytest, GitHub Actions (CI) |
@@ -210,8 +210,7 @@ GitHub Actions also runs the tests, the frontend lint and the frontend build on 
 | GET | `/api/alerts?lat=&lon=` | Active National Weather Service alerts for a point (cached 2 minutes) |
 | GET | `/api/counties/<fips>/risk` | A county's natural hazards from FEMA's National Risk Index, highest risk first |
 | GET | `/api/counties/<fips>/declarations` | A county's federal disaster declarations from OpenFEMA, newest first (cached 24 hours) |
-
-*Coming next: the preparedness checklist.*
+| GET | `/api/counties/<fips>/checklist` | Preparedness topics for a county: basics first, then topics for its highest-rated hazards |
 
 ---
 
