@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SectionHeading from "./SectionHeading";
 
 const TYPE_LABELS = {
   DR: "Major disaster",
@@ -10,8 +11,8 @@ const RECENT_COUNT = 5;
 const RECENT_YEARS = 10;
 
 const RANGES = [
-  { value: "all", label: "All time" },
   { value: "recent", label: `Last ${RECENT_YEARS} years` },
+  { value: "all", label: "All time" },
 ];
 
 const SMALL_WORDS = new Set(["and", "or", "of", "the", "a", "an", "in", "on", "to", "for"]);
@@ -61,14 +62,6 @@ function countByType(declarations) {
   return [...shown, { type: "All other types", count: otherCount }];
 }
 
-function SectionHeading() {
-  return (
-    <h2 id="history-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
-      Disaster history
-    </h2>
-  );
-}
-
 function RangeToggle({ range, onChange }) {
   return (
     <div role="group" aria-label="Time range" className="inline-flex rounded-lg border border-line-strong bg-card p-0.5">
@@ -94,16 +87,16 @@ function RangeToggle({ range, onChange }) {
 
 function DisasterHistory({ declarations }) {
   // Hooks go first: before any early return
-  const [range, setRange] = useState("all");
+  const [range, setRange] = useState("recent");
 
   // No county for this ZIP (e.g. Connecticut): LocationSummary already explains
   if (!declarations.data && !declarations.error) return null;
 
   if (declarations.error) {
     return (
-      <section aria-labelledby="history-heading" className="mt-8">
-        <SectionHeading />
-        <p className="mt-2 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
+      <section aria-labelledby="history-heading" className="mt-12">
+        <SectionHeading id="history-heading" number={3}>Looking back</SectionHeading>
+        <p className="mt-3 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
           Disaster history is unavailable right now. Please try again later.
         </p>
       </section>
@@ -114,9 +107,9 @@ function DisasterHistory({ declarations }) {
 
   if (allDeclarations.length === 0) {
     return (
-      <section aria-labelledby="history-heading" className="mt-8">
-        <SectionHeading />
-        <p className="mt-2 text-ink-muted">No federal disaster declarations on record for this county.</p>
+      <section aria-labelledby="history-heading" className="mt-12">
+        <SectionHeading id="history-heading" number={3}>Looking back</SectionHeading>
+        <p className="mt-3 text-ink-muted">No federal disaster declarations on record for this county.</p>
       </section>
     );
   }
@@ -134,53 +127,54 @@ function DisasterHistory({ declarations }) {
         }. Most common: ${rows[0].type} (${rows[0].count}).`;
 
   return (
-    <section aria-labelledby="history-heading" className="mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionHeading />
-        <RangeToggle range={range} onChange={setRange} />
-      </div>
-      <p className="mt-1 text-ink-muted" aria-live="polite">{summary}</p>
+    <section aria-labelledby="history-heading" className="mt-12">
+      <SectionHeading
+        id="history-heading"
+        number={3}
+        aside={<RangeToggle range={range} onChange={setRange} />}
+      >
+        Looking back
+      </SectionHeading>
+      <p className="mt-3 text-ink-muted" aria-live="polite">{summary}</p>
 
       {list.length > 0 && (
-        <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-x-20">
-          <div>
-            <h3 className="text-sm font-semibold text-ink">By type</h3>
-            <ul className="mt-3 space-y-2">
-              {rows.map((row) => (
-                <li
-                  key={row.type}
-                  title={`${row.type}: ${row.count} declaration${row.count === 1 ? "" : "s"}`}
-                  className="grid grid-cols-[9rem_1fr_2rem] items-center gap-3 text-sm"
-                >
-                  <span className="truncate text-ink">{row.type}</span>
-                  <span className="h-4" aria-hidden="true">
-                    <span
-                      className="block h-4 rounded-r bg-forest"
-                      style={{ width: `${(row.count / rows[0].count) * 100}%` }}
-                    />
-                  </span>
-                  <span className="text-right font-medium text-ink">{row.count}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <>
+          <ul className="mt-4 space-y-2">
+            {rows.map((row) => (
+              <li
+                key={row.type}
+                title={`${row.type}: ${row.count} declaration${row.count === 1 ? "" : "s"}`}
+                className="grid grid-cols-[8rem_1fr_2rem] items-center gap-3 text-sm"
+              >
+                <span className="truncate text-ink">{row.type}</span>
+                <span className="h-3 rounded-r bg-line/60" aria-hidden="true">
+                  <span
+                    className="block h-3 rounded-r bg-forest"
+                    style={{ width: `${(row.count / rows[0].count) * 100}%` }}
+                  />
+                </span>
+                <span className="text-right font-medium text-ink">{row.count}</span>
+              </li>
+            ))}
+          </ul>
 
-          <div>
-            <h3 className="text-sm font-semibold text-ink">Most recent</h3>
-            <ul className="mt-3 divide-y divide-line rounded-lg border border-line-strong bg-card">
-              {recent.map((item) => (
-                <li key={item.disaster_number} className="px-4 py-2 text-sm">
-                  <p className="font-medium text-ink">
-                    {toTitleCase(item.title ?? item.incident_type ?? "Declaration")}
-                  </p>
-                  <p className="text-ink-muted">
-                    {formatMonthYear(item.declared)} · {TYPE_LABELS[item.type] ?? item.type}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          <h3 className="mt-6 border-t border-line pt-4 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
+            Recent declarations
+          </h3>
+          <ul className="mt-2 divide-y divide-line">
+            {recent.map((item) => (
+              <li key={item.disaster_number} className="flex items-baseline justify-between gap-4 py-2 text-sm">
+                <span className="font-semibold text-ink">
+                  {toTitleCase(item.title ?? item.incident_type ?? "Declaration")}
+                </span>
+                <span className="shrink-0 text-right text-ink-muted">
+                  {formatMonthYear(item.declared)}
+                  <span className="block text-xs">{TYPE_LABELS[item.type] ?? item.type}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       <p className="mt-3 text-xs text-ink-muted">

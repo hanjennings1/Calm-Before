@@ -1,3 +1,5 @@
+import SectionHeading from "./SectionHeading";
+
 // Full class names (not built from pieces) so Tailwind includes them.
 // Severity colors are reserved for alerts: the left border and badge carry the severity.
 const SEVERITY_STYLES = {
@@ -25,20 +27,20 @@ function formatTime(isoString) {
   });
 }
 
-function SectionHeading() {
+function Heading() {
   return (
-    <h2 id="alerts-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
-      Weather alerts
-    </h2>
+    <SectionHeading id="alerts-heading" number={1}>
+      Read the conditions
+    </SectionHeading>
   );
 }
 
 function AlertBanner({ alerts }) {
   if (alerts.error) {
     return (
-      <section aria-labelledby="alerts-heading" className="mt-8">
-        <SectionHeading />
-        <p className="mt-2 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
+      <section aria-labelledby="alerts-heading" className="mt-12">
+        <Heading />
+        <p className="mt-3 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
           Weather alerts are unavailable right now. Check weather.gov for the latest.
         </p>
       </section>
@@ -50,15 +52,15 @@ function AlertBanner({ alerts }) {
   );
 
   return (
-    <section aria-labelledby="alerts-heading" className="mt-8">
-      <SectionHeading />
+    <section aria-labelledby="alerts-heading" className="mt-12">
+      <Heading />
 
       {sorted.length === 0 ? (
-        <p className="mt-2 rounded-lg border border-l-4 border-line-strong border-l-sage bg-card px-4 py-3 text-ink">
+        <p className="mt-3 rounded-lg border border-l-4 border-line-strong border-l-sage bg-card px-4 py-3 text-ink">
           No active weather alerts for this area right now.
         </p>
       ) : (
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-3 space-y-2">
           {sorted.map((alert) => {
             const style = SEVERITY_STYLES[alert.severity] ?? SEVERITY_STYLES.Unknown;
             return (

@@ -28,3 +28,7 @@ export const getAlerts = (lat, lon) => request(`/api/alerts?${new URLSearchParam
 export const getCountyRisk = (fips) => request(`/api/counties/${fips}/risk`);
 
 export const getDeclarations = (fips) => request(`/api/counties/${fips}/declarations`);
+
+export function getChecklist(fips) {
+  return request(`/api/counties/${fips}/checklist`);
+}

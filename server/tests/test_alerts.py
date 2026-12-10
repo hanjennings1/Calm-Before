@@ -84,3 +84,37 @@ def test_invalid_input_returns_400_without_calling_nws(client, fake_nws, query):
 
     assert response.status_code == 400
     assert fake_nws == []                      # never reached NWS
+
+
+def make_feature(alert_id, event="High Wind Warning", area="Zone A", expires="2026-12-11T07:00:00-07:00"):
+    """A minimal NWS alert in GeoJSON form."""
+    return {
+        "properties": {"id": alert_id, "event": event, "severity": "Severe", "areaDesc": area, "expires": expires},
+        "geometry": None,
+    }
+
+
+def test_duplicate_alerts_are_combined(client, monkeypatch):
+    payload = {"features": [
+        make_feature("a", area="Eastern Glacier"),
+        make_feature("b", area="Southern Rocky Mountain Front"),
+    ]}
+    monkeypatch.setattr(nws.requests, "get", lambda url, **kwargs: FakeResponse(payload))
+
+    data = client.get("/api/alerts?lat=48.6&lon=-112.3").get_json()
+
+    assert data["count"] == 1
+    assert data["alerts"][0]["area"] == "Eastern Glacier; Southern Rocky Mountain Front"
+
+
+def test_different_alerts_are_kept_separate(client, monkeypatch):
+    payload = {"features": [
+        make_feature("a"),
+        make_feature("b", event="Winter Storm Watch"),
+        make_feature("c", expires="2026-12-12T07:00:00-07:00"),
+    ]}
+    monkeypatch.setattr(nws.requests, "get", lambda url, **kwargs: FakeResponse(payload))
+
+    data = client.get("/api/alerts?lat=48.6&lon=-112.3").get_json()
+
+    assert data["count"] == 3

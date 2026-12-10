@@ -1,4 +1,4 @@
-"""County details: FEMA National Risk Index scores and disaster declaration history."""
+"""County details: FEMA National Risk Index scores, disaster declaration history and preparedness checklist."""
 
 import re
 
@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
 from models import db, County, CountyRisk
+from services.checklist import build_checklist
 from services.openfema import OpenFEMAError, get_county_declarations
 
 counties_bp = Blueprint("counties", __name__)
@@ -30,6 +31,16 @@ def _find_county(fips):
     return county, None
 
 
+def _scored_risks(fips):
+    """A county's hazards that have a score, highest risk first."""
+    return db.session.scalars(
+        select(CountyRisk)
+        .options(joinedload(CountyRisk.hazard))         # load hazard names in the same query
+        .where(CountyRisk.county_fips == fips, CountyRisk.score.is_not(None))
+        .order_by(CountyRisk.score.desc())
+    ).all()
+
+
 @counties_bp.get("/counties/<fips>/risk")
 def get_county_risk(fips):
     county, error = _find_county(fips)
@@ -37,16 +48,9 @@ def get_county_risk(fips):
         return error
 
     # 200: hazards that have a score, highest risk first
-    risks = db.session.scalars(
-        select(CountyRisk)
-        .options(joinedload(CountyRisk.hazard))         # load hazard names in the same query
-        .where(CountyRisk.county_fips == fips, CountyRisk.score.is_not(None))
-        .order_by(CountyRisk.score.desc())
-    ).all()
-
     return jsonify(
         county=county.to_dict(),
-        hazards=[risk.to_dict() for risk in risks],
+        hazards=[risk.to_dict() for risk in _scored_risks(fips)],
     ), 200
 
 
@@ -68,4 +72,18 @@ def get_declarations(fips):
         county=county.to_dict(),
         count=len(declarations),
         declarations=declarations,
+    ), 200
+
+
+@counties_bp.get("/counties/<fips>/checklist")
+def get_checklist(fips):
+    county, error = _find_county(fips)
+    if error:
+        return error
+
+    # 200: universal topics, then topics for this county's biggest hazards
+    hazards = [risk.to_dict() for risk in _scored_risks(fips)]
+    return jsonify(
+        county=county.to_dict(),
+        topics=build_checklist(hazards),
     ), 200
