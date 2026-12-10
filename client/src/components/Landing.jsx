@@ -8,18 +8,18 @@ const EXAMPLES = [
 const FEATURES = [
     "Active weather alerts from the National Weather Service",
     "Your county's biggest natural hazards, from FEMA's National Risk Index",
-    "Every federal disaster declared in your county since the 1950s",
+    "Federal disasters declared in your county, from the last 10 years back to the 1950s",
+    "A preparedness checklist for those hazards, with progress saved in your browser",
 ];
 
 function Landing({ onPick }) {
     return (
-        <section aria-labelledby="landing-heading" className="mt-8 rounded-lg border border-line-strong bg-card p-6">
-            <h2 id="landing-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
-                Start with your ZIP code
+        <section aria-labelledby="landing-heading" className="mt-10 rounded-lg border border-line-strong bg-card p-6">
+            <h2 id="landing-heading" className="text-xs font-semibold tracking-[0.15em] text-ink-muted uppercase">
+                What's in your guide
             </h2>
-            <p className="mt-1 text-ink-muted">Enter a US ZIP code above to see:</p>
 
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 grid gap-x-8 gap-y-1.5 md:grid-cols-2">
                 {FEATURES.map((feature) => (
                     <li key={feature} className="flex gap-2">
                         <span aria-hidden="true" className="text-rust">•</span>
@@ -35,7 +35,7 @@ function Landing({ onPick }) {
                         key={example.zip}
                         type="button"
                         onClick={() => onPick(example.zip)}
-                        className="rounded-full border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink hover:border-aubergine hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                        className="rounded-full border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink hover:border-aubergine hover:bg-sand focus-visible:ring-2 focus-visible:ring-forest focus-visible:outline-none"
                     >
                         <span className="font-semibold">{example.zip}</span> · {example.place}
                     </button>
