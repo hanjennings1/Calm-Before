@@ -100,7 +100,7 @@ function App() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <header className="bg-aubergine text-paper">
-        <div className="mx-auto max-w-4xl px-4 py-8">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
           <h1 className="font-display text-5xl font-bold tracking-wide">
             Calm Before
           </h1>
@@ -110,16 +110,18 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8">
-        <SearchForm
-          key={searchedZip ?? "empty"}
-          initialZip={searchedZip ?? ""}
-          onSearch={handleSearch}
-          isLoading={status === "loading"}
-        />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="max-w-xl">
+          <SearchForm
+            key={searchedZip ?? "empty"}
+            initialZip={searchedZip ?? ""}
+            onSearch={handleSearch}
+            isLoading={status === "loading"}
+          />
+        </div>
 
         {status === "error" && (
-          <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+          <p role="alert" className="mt-4 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
             {error}
           </p>
         )}
@@ -131,9 +133,14 @@ function App() {
             <LocationSummary location={dashboard.location} />
             <AlertBanner alerts={dashboard.alerts} />
             <RiskCards risk={dashboard.risk} />
+
+            {/* Chapters 03 and 04 side by side on wide screens */}
+            <div className="grid gap-x-12 lg:grid-cols-2">
+              <DisasterHistory declarations={dashboard.declarations} />
+              <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
+            </div>
+
             <Checklist checklist={dashboard.checklist} />
-            <DisasterHistory declarations={dashboard.declarations} />
-            <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
           </>
         )}
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CircleMarker, GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { geoJSON } from "leaflet";
+import SectionHeading from "./SectionHeading";
 
 const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -15,7 +16,7 @@ const ZONE_COLORS = {
 const DEFAULT_ZONE_COLOR = "#625D4D";   // ink-muted
 
 // Leaflet draws with SVG attributes, not Tailwind classes, so these are hex values
-const MARKER_STYLE = { color: "#FAF6E9", weight: 2, fillColor: "#4A2E3F", fillOpacity: 1 };  // card ring, forest fill
+const MARKER_STYLE = { color: "#FAF6E9", weight: 2, fillColor: "#4A2E3F", fillOpacity: 1 };  // card ring, aubergine fill
 
 function zoneStyle(severity) {
     const color = ZONE_COLORS[severity] ?? DEFAULT_ZONE_COLOR;
@@ -52,18 +53,18 @@ function LocationMap({ location, alerts }) {
     const place = primary ? `${primary.name}, ${primary.state}` : `ZIP ${zip}`;
 
     return (
-        <section aria-labelledby="map-heading" className="mt-8">
-            <h2 id="map-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
-                Map
-            </h2>
-            <p className="mt-1 text-ink-muted">
+        <section aria-labelledby="map-heading" className="mt-12">
+            <SectionHeading id="map-heading" number={4}>
+                Get your bearings
+            </SectionHeading>
+            <p className="mt-3 text-ink-muted">
                 {place} ·{" "}
                 {zones.length > 0
                     ? `${zones.length} alert zone${zones.length === 1 ? "" : "s"} shown`
                     : "No mapped alert zones right now"}
             </p>
 
-            <div className="mt-3 h-80 overflow-hidden rounded-lg border border-line-strong">
+            <div className="mt-3 h-80 overflow-hidden rounded-lg border border-line-strong lg:h-120">
                 <MapContainer
                     key={zip}
                     center={[lat, lon]}

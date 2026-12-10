@@ -3,6 +3,8 @@ import {
     MountainSnow, Snowflake, Sun, ThermometerSnowflake, ThermometerSun, Tornado,
     TriangleAlert, Waves, WavesArrowUp, Wind, Zap,
 } from "lucide-react";
+import Landscape from "./Landscape";
+import SectionHeading from "./SectionHeading";
 
 // One icon per FEMA National Risk Index hazard code
 const HAZARD_ICONS = {
@@ -14,10 +16,10 @@ const HAZARD_ICONS = {
     HAIL: CloudHail,             // Hail
     HWAV: ThermometerSun,        // Heat wave
     HRCN: CloudRainWind,         // Hurricane
+    IFLD: Droplets,              // Inland flooding
     ISTM: Snowflake,             // Ice storm
     LNDS: Mountain,              // Landslide
     LTNG: Zap,                   // Lightning
-    IFLD: Droplets,              // Inland flooding
     SWND: Wind,                  // Strong wind
     TRND: Tornado,               // Tornado
     TSUN: WavesArrowUp,          // Tsunami
@@ -25,48 +27,60 @@ const HAZARD_ICONS = {
     WNTW: CloudSnow,             // Winter weather
 };
 
-
-// FEMA's ratings, lowest to highest: the meter fills this many of 5 steps
-const RATING_LEVELS = {
-    "Very Low": 1,
-    "Relatively Low": 2,
-    "Relatively Moderate": 3,
-    "Relatively High": 4,
-    "Very High": 5,
+// Rating badge tones: stronger for higher ratings (full class names so Tailwind includes them)
+const RATING_BADGES = {
+    "Very High": "border-rust/40 bg-rust/15 text-rust-link",
+    "Relatively High": "border-line-strong bg-sand text-rust-link",
+    "Relatively Moderate": "border-line-strong bg-paper text-ink",
+    "Relatively Low": "border-line bg-paper text-ink-muted",
 };
-const METER_STEPS = [1, 2, 3, 4, 5];
-const TOP_COUNT = 5;
+const DEFAULT_BADGE = "border-line bg-paper text-ink-muted";
+
+const TOP_COUNT = 3;
 const SKIP_RATINGS = ["Very Low", "No Rating", "Not Applicable", "Insufficient Data"];
 
-function SectionHeading() {
+function Heading({ aside }) {
     return (
-        <h2 id="risk-heading" className="font-display text-2xl font-bold tracking-wide text-forest">
-            Top natural hazards
-        </h2>
+        <SectionHeading id="risk-heading" number={2} aside={aside}>
+            Know the terrain
+        </SectionHeading>
     );
 }
 
-function RatingMeter({ rating }) {
-    const level = RATING_LEVELS[rating] ?? 0;
-    // aria-hidden: the rating is already written out in text next to it
+function HazardCard({ hazard, rank }) {
+    const Icon = HAZARD_ICONS[hazard.hazard_code] ?? TriangleAlert;
+    const percent = Math.floor(hazard.score);
+
     return (
-        <div className="mt-2 flex gap-1" aria-hidden="true">
-            {METER_STEPS.map((step) => (
+        <li className="overflow-hidden rounded-lg border border-line-strong bg-card">
+            {/* Illustrated header with the rank on top */}
+            <div className="relative h-32">
+                <Landscape variant={rank - 1} />
+                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-forest text-sm font-semibold text-paper ring-2 ring-card/70">
+                    {String(rank).padStart(2, "0")}
+                </span>
+            </div>
+
+            <div className="p-5">
                 <span
-                    key={step}
-                    className={`h-1.5 flex-1 rounded-full ${step <= level ? "bg-rust" : "bg-line"}`}
-                />
-            ))}
-        </div>
-    );
-}
+                    className={`inline-block rounded border px-2 py-0.5 text-xs font-semibold ${RATING_BADGES[hazard.rating] ?? DEFAULT_BADGE}`}
+                >
+                    {hazard.rating} risk
+                </span>
 
-function HazardIcon({ code }) {
-    const Icon = HAZARD_ICONS[code] ?? TriangleAlert;
-    return (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-forest">
-            <Icon size={18} strokeWidth={2} aria-hidden="true" />
-        </span>
+                <h3 className="mt-2 flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide text-forest">
+                    <Icon size={20} strokeWidth={2.25} aria-hidden="true" className="shrink-0" />
+                    {hazard.hazard_name}
+                </h3>
+
+                <div className="mt-3 h-1.5 rounded-full bg-line" aria-hidden="true">
+                    <div className="h-1.5 rounded-full bg-rust" style={{ width: `${percent}%` }} />
+                </div>
+                <p className="mt-2 text-sm text-ink-muted">
+                    Higher risk than <span className="font-semibold text-ink">{percent}%</span> of US counties
+                </p>
+            </div>
+        </li>
     );
 }
 
@@ -76,9 +90,9 @@ function RiskCards({ risk }) {
 
     if (risk.error) {
         return (
-            <section aria-labelledby="risk-heading" className="mt-8">
-                <SectionHeading />
-                <p className="mt-2 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
+            <section aria-labelledby="risk-heading" className="mt-12">
+                <Heading />
+                <p className="mt-3 rounded-lg border border-line-strong bg-card px-4 py-3 text-ink">
                     Risk information is unavailable right now. Please try again later.
                 </p>
             </section>
@@ -91,41 +105,28 @@ function RiskCards({ risk }) {
         .slice(0, TOP_COUNT);
 
     return (
-        <section aria-labelledby="risk-heading" className="mt-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <SectionHeading />
-                {county.risk_rating && (
-                    <p className="text-sm text-ink-muted">
-                        Overall county risk:{" "}
-                        <span className="font-semibold text-ink">{county.risk_rating}</span>
-                    </p>
-                )}
-            </div>
+        <section aria-labelledby="risk-heading" className="mt-12">
+            <Heading
+                aside={
+                    county.risk_rating && (
+                        <p className="text-sm text-ink-muted">
+                            Overall county risk:{" "}
+                            <span className="font-semibold text-ink">{county.risk_rating}</span>
+                        </p>
+                    )
+                }
+            />
+            <p className="mt-3 text-ink-muted">
+                Your county's biggest natural hazards. Not a forecast, just a clearer view of the landscape.
+            </p>
 
-            <ol className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="mt-4 grid gap-4 md:grid-cols-3">
                 {topHazards.map((hazard, index) => (
-                    <li
-                        key={hazard.hazard_code}
-                        className="rounded-lg border border-line-strong bg-card p-4 text-ink"
-                    >
-                        <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                            #{index + 1}
-                        </p>
-                        <div className="flex items-center gap-2">
-                            <HazardIcon code={hazard.hazard_code} />
-                            <h3 className="text-lg font-semibold text-forest">{hazard.hazard_name}</h3>
-                        </div>                        <p className="mt-1 text-sm font-semibold text-rust-link">
-                            {hazard.rating ?? "No rating"}
-                        </p>
-                        <RatingMeter rating={hazard.rating} />
-                        <p className="mt-2 text-xs text-ink-muted">
-                            Higher risk than {Math.floor(hazard.score)}% of US counties
-                        </p>
-                    </li>
+                    <HazardCard key={hazard.hazard_code} hazard={hazard} rank={index + 1} />
                 ))}
             </ol>
 
-            <p className="mt-2 text-xs text-ink-muted">
+            <p className="mt-3 text-xs text-ink-muted">
                 Source: FEMA National Risk Index. Scores compare this county with every other US county.
             </p>
         </section>
