@@ -37,7 +37,7 @@ def get_active_alerts(lat, lon):
     except requests.RequestException as err:
         raise NWSError(f"NWS failed: {err}") from err
 
-    alerts = [_simplify(feature) for feature in response.json().get("features", [])]
+    alerts = _combine_duplicates([_simplify(feature) for feature in response.json().get("features", [])])
     _alerts_cache.set(point, alerts)
     return alerts
 
@@ -58,3 +58,24 @@ def _simplify(feature):
         "expires": props.get("expires"),
         "geometry": feature.get("geometry"),      # GeoJSON shape for the map (can be null)
     }
+
+def _combine_duplicates(alerts):
+    """Merge alerts that NWS issued more than once for the same place.
+
+    Alerts with the same event, severity and end time count as one; the first is kept
+    and later copies add their area (and a map shape, if the first had none).
+    """
+    combined = {}
+    for alert in alerts:
+        key = (alert["event"], alert["severity"], alert["expires"])
+        kept = combined.get(key)
+        if kept is None:
+            combined[key] = alert
+            continue
+
+        if alert["area"] and alert["area"] not in (kept["area"] or ""):
+            kept["area"] = f"{kept['area']}; {alert['area']}" if kept["area"] else alert["area"]
+        if kept["geometry"] is None and alert["geometry"] is not None:
+            kept["geometry"] = alert["geometry"]
+
+    return list(combined.values())
