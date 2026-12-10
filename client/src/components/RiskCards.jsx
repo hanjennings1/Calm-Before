@@ -3,7 +3,6 @@ import {
     MountainSnow, Snowflake, Sun, ThermometerSnowflake, ThermometerSun, Tornado,
     TriangleAlert, Waves, WavesArrowUp, Wind, Zap,
 } from "lucide-react";
-import Landscape from "./Landscape";
 import SectionHeading from "./SectionHeading";
 
 // One icon per FEMA National Risk Index hazard code
@@ -36,6 +35,32 @@ const RATING_BADGES = {
 };
 const DEFAULT_BADGE = "border-line bg-paper text-ink-muted";
 
+// One color mood per card, in rank order (warm rust, sage, aubergine)
+const CARD_MOODS = [
+    { box: "bg-rust/15", lines: "text-rust", ring: "border-rust text-rust-link" },
+    { box: "bg-sage/25", lines: "text-forest", ring: "border-forest text-forest" },
+    { box: "bg-aubergine/15", lines: "text-aubergine", ring: "border-aubergine text-aubergine" },
+];
+
+/** Faint topographic contour lines, drawn in the current text color. */
+function ContourLines({ className }) {
+    return (
+        <svg
+            viewBox="0 0 300 120"
+            preserveAspectRatio="none"
+            className={`absolute inset-0 h-full w-full ${className}`}
+            aria-hidden="true"
+        >
+            <g fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.5">
+                <path d="M-10,30 C60,10 120,50 180,30 S280,10 310,25" />
+                <path d="M-10,55 C50,35 130,75 190,55 S270,35 310,50" />
+                <path d="M-10,80 C70,60 120,100 200,80 S280,60 310,75" />
+                <path d="M-10,105 C60,85 140,125 210,105 S290,85 310,100" />
+            </g>
+        </svg>
+    );
+}
+
 const TOP_COUNT = 3;
 const SKIP_RATINGS = ["Very Low", "No Rating", "Not Applicable", "Insufficient Data"];
 
@@ -50,13 +75,19 @@ function Heading({ aside }) {
 function HazardCard({ hazard, rank }) {
     const Icon = HAZARD_ICONS[hazard.hazard_code] ?? TriangleAlert;
     const percent = Math.floor(hazard.score);
+    const mood = CARD_MOODS[(rank - 1) % CARD_MOODS.length];
 
     return (
         <li className="overflow-hidden rounded-lg border border-line-strong bg-card">
-            {/* Illustrated header with the rank on top */}
-            <div className="relative h-32">
-                <Landscape variant={rank - 1} />
-                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-forest text-sm font-semibold text-paper ring-2 ring-card/70">
+            {/* Tinted box with contour lines, the icon in a ring badge, and the rank on top */}
+            <div className={`relative flex h-32 items-center justify-center ${mood.box}`}>
+                <ContourLines className={mood.lines} />
+                <span
+                    className={`relative flex h-20 w-20 items-center justify-center rounded-full border-2 bg-card ${mood.ring}`}
+                >
+                    <Icon size={36} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-forest text-sm font-semibold text-paper">
                     {String(rank).padStart(2, "0")}
                 </span>
             </div>
@@ -68,8 +99,7 @@ function HazardCard({ hazard, rank }) {
                     {hazard.rating} risk
                 </span>
 
-                <h3 className="mt-2 flex items-center gap-2 font-display text-2xl font-bold uppercase tracking-wide text-forest">
-                    <Icon size={20} strokeWidth={2.25} aria-hidden="true" className="shrink-0" />
+                <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-forest">
                     {hazard.hazard_name}
                 </h3>
 

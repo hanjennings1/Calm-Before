@@ -100,11 +100,17 @@ function App() {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <header className="bg-aubergine text-paper">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-          <h1 className="font-display text-5xl font-bold tracking-wide">
-            Calm Before
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 sm:px-6">
+          <h1>
+            <a
+              href="/"
+              className="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
+            >
+              <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-md" />
+              <span className="font-display text-3xl font-bold uppercase tracking-wide">Calm Before</span>
+            </a>
           </h1>
-          <p className="mt-1 font-serif text-lg italic text-sand">
+          <p className="font-serif italic text-sand">
             Know your local disaster risks and get ready before the storm.
           </p>
         </div>
