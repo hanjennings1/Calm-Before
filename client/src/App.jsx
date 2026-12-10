@@ -100,7 +100,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       {/* Thin brand strip */}
       <div className="bg-aubergine text-paper">
         <p className="mx-auto max-w-6xl px-4 py-2 text-center text-xs font-semibold tracking-[0.2em] uppercase sm:px-6">
@@ -130,7 +130,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
         <Hero
           location={status === "ready" ? dashboard.location : null}
           zip={searchedZip}
