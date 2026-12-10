@@ -143,9 +143,8 @@ function App() {
             <Checklist checklist={dashboard.checklist} />
           </>
         )}
-
-        <StatusFooter />
       </main>
+      <StatusFooter />
     </div>
   );
 }
