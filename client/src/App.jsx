@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { getAlerts, getCountyRisk, getDeclarations, getLocation } from "./api";
+import { getAlerts, getChecklist, getCountyRisk, getDeclarations, getLocation } from "./api";
 import AlertBanner from "./components/AlertBanner";
+import Checklist from "./components/Checklist";
 import DisasterHistory from "./components/DisasterHistory";
 import Landing from "./components/Landing";
 import LocationMap from "./components/LocationMap";
@@ -27,12 +28,13 @@ async function fetchDashboard(zip) {
   // 1. ZIP -> coordinates and county (everything else depends on this)
   const place = await getLocation(zip);
 
-  // 2. Alerts, risk and history at the same time
+  // 2. Alerts, risk, history and checklist at the same time
   const fips = place.primary_county?.fips;
-  const [alertsResult, riskResult, historyResult] = await Promise.allSettled([
+  const [alertsResult, riskResult, historyResult, checklistResult] = await Promise.allSettled([
     getAlerts(place.lat, place.lon),
     fips ? getCountyRisk(fips) : Promise.resolve(null),
     fips ? getDeclarations(fips) : Promise.resolve(null),
+    fips ? getChecklist(fips) : Promise.resolve(null),
   ]);
 
   return {
@@ -40,6 +42,7 @@ async function fetchDashboard(zip) {
     alerts: toSection(alertsResult),
     risk: toSection(riskResult),
     declarations: toSection(historyResult),
+    checklist: toSection(checklistResult),
   };
 }
 
@@ -47,7 +50,7 @@ function App() {
   const [searchedZip, setSearchedZip] = useState(readZipFromUrl);
   const [status, setStatus] = useState(searchedZip ? "loading" : "idle");  // idle | loading | ready | error
   const [error, setError] = useState(null);
-  const [dashboard, setDashboard] = useState(null);   // { location, alerts, risk, declarations }
+  const [dashboard, setDashboard] = useState(null);   // { location, alerts, risk, declarations, checklist }
 
   // Whenever the ZIP changes, fetch its data. State is only set when the data arrives.
   useEffect(() => {
@@ -128,6 +131,7 @@ function App() {
             <LocationSummary location={dashboard.location} />
             <AlertBanner alerts={dashboard.alerts} />
             <RiskCards risk={dashboard.risk} />
+            <Checklist checklist={dashboard.checklist} />
             <DisasterHistory declarations={dashboard.declarations} />
             <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
           </>
