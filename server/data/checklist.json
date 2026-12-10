@@ -1,0 +1,167 @@
+{
+  "topics": [
+    {
+      "id": "kit",
+      "title": "Build an emergency kit",
+      "universal": true,
+      "hazards": [],
+      "url": "https://www.ready.gov/kit",
+      "items": [
+        "Store at least 3 days of water (1 gallon per person per day) and non-perishable food",
+        "Pack a flashlight, a battery or hand-crank radio, and extra batteries",
+        "Add a first aid kit, a 7-day supply of medications, and copies of prescriptions",
+        "Include phone chargers and a backup battery"
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Make a household plan",
+      "universal": true,
+      "hazards": [],
+      "url": "https://www.ready.gov/plan",
+      "items": [
+        "Choose a meeting place near home and one outside your neighborhood",
+        "Write down key phone numbers in case your phone dies",
+        "Pick an out-of-area contact everyone can check in with",
+        "Plan for pets and for anyone who needs extra help"
+      ]
+    },
+    {
+      "id": "alerts",
+      "title": "Sign up for alerts",
+      "universal": true,
+      "hazards": [],
+      "url": "https://www.ready.gov/alerts",
+      "items": [
+        "Turn on emergency alerts in your phone's settings",
+        "Sign up for your county's local alert system",
+        "Know the difference between a watch and a warning"
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Prepare for power outages",
+      "universal": false,
+      "hazards": ["ISTM", "WNTW", "HRCN", "SWND", "TRND", "HWAV", "CWAV"],
+      "url": "https://www.ready.gov/power-outages",
+      "items": [
+        "Keep flashlights, not candles, where you can find them in the dark",
+        "Plan for anyone who depends on powered medical devices",
+        "Never run a generator indoors or in a garage",
+        "Keep the fridge and freezer closed to keep food cold longer"
+      ]
+    },
+    {
+      "id": "hurricanes",
+      "title": "Get ready for hurricanes",
+      "universal": false,
+      "hazards": ["HRCN"],
+      "url": "https://www.ready.gov/hurricanes",
+      "items": [
+        "Look up your evacuation zone and route",
+        "Secure or bring in outdoor furniture and loose items",
+        "Fill your car's gas tank and get cash before the storm arrives",
+        "Follow local officials' instructions to evacuate"
+      ]
+    },
+    {
+      "id": "floods",
+      "title": "Get ready for floods",
+      "universal": false,
+      "hazards": ["IFLD", "CFLD"],
+      "url": "https://www.ready.gov/floods",
+      "items": [
+        "Check whether your home is in a flood zone",
+        "Look into flood insurance (most home policies don't cover floods)",
+        "Move valuables and documents above the lowest floor",
+        "Never walk or drive through flood water"
+      ]
+    },
+    {
+      "id": "tornadoes",
+      "title": "Get ready for tornadoes",
+      "universal": false,
+      "hazards": ["TRND"],
+      "url": "https://www.ready.gov/tornadoes",
+      "items": [
+        "Pick a safe room: a basement or an interior room with no windows on the lowest floor",
+        "Practice getting there quickly with everyone in your home",
+        "Keep sturdy shoes and a helmet near your safe spot"
+      ]
+    },
+    {
+      "id": "storms",
+      "title": "Get ready for thunderstorms, lightning and hail",
+      "universal": false,
+      "hazards": ["LTNG", "HAIL", "SWND"],
+      "url": "https://www.ready.gov/thunderstorms-lightning",
+      "items": [
+        "When thunder roars, go indoors and stay in for 30 minutes after the last thunder",
+        "Trim trees that could fall on your home",
+        "Unplug electronics or use surge protectors"
+      ]
+    },
+    {
+      "id": "winter",
+      "title": "Get ready for winter storms and cold",
+      "universal": false,
+      "hazards": ["WNTW", "ISTM", "CWAV", "AVLN"],
+      "url": "https://www.ready.gov/winter-weather",
+      "items": [
+        "Insulate pipes and know how to shut off your water",
+        "Keep extra blankets, warm clothes and a safe heat source",
+        "Put a winter kit in your car: scraper, blanket, sand or kitty litter",
+        "Check carbon monoxide detectors before using any backup heat"
+      ]
+    },
+    {
+      "id": "heat",
+      "title": "Get ready for extreme heat and drought",
+      "universal": false,
+      "hazards": ["HWAV", "DRGT"],
+      "url": "https://www.ready.gov/heat",
+      "items": [
+        "Find a cooling center or air-conditioned place you can go",
+        "Learn the signs of heat exhaustion and heat stroke",
+        "Check on older neighbors and anyone living alone",
+        "Follow local water restrictions during droughts"
+      ]
+    },
+    {
+      "id": "wildfires",
+      "title": "Get ready for wildfires",
+      "universal": false,
+      "hazards": ["WFIR"],
+      "url": "https://www.ready.gov/wildfires",
+      "items": [
+        "Clear dead plants and debris at least 5 feet from your home",
+        "Keep N95 masks for wildfire smoke",
+        "Know your evacuation routes and leave early when told"
+      ]
+    },
+    {
+      "id": "earthquakes",
+      "title": "Get ready for earthquakes, tsunamis and volcanoes",
+      "universal": false,
+      "hazards": ["ERQK", "TSUN", "VLCN"],
+      "url": "https://www.ready.gov/earthquakes",
+      "items": [
+        "Secure heavy furniture and water heaters to the wall",
+        "Practice Drop, Cover, and Hold On",
+        "If you live on the coast, know your tsunami evacuation route to high ground"
+      ]
+    },
+    {
+      "id": "landslides",
+      "title": "Get ready for landslides",
+      "universal": false,
+      "hazards": ["LNDS"],
+      "url": "https://www.ready.gov/landslides-debris-flow",
+      "items": [
+        "Learn whether your area has had landslides before",
+        "Watch for new cracks, tilting trees or sudden changes in creek water",
+        "Plan to leave quickly during heavy rain if you live near steep slopes"
+      ]
+    }
+  ]
+}
