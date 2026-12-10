@@ -3,12 +3,13 @@ import { getAlerts, getChecklist, getCountyRisk, getDeclarations, getLocation } 
 import AlertBanner from "./components/AlertBanner";
 import Checklist from "./components/Checklist";
 import DisasterHistory from "./components/DisasterHistory";
+import Hero from "./components/Hero";
 import Landing from "./components/Landing";
 import LocationMap from "./components/LocationMap";
-import LocationSummary from "./components/LocationSummary";
 import RiskCards from "./components/RiskCards";
-import SearchForm from "./components/SearchForm";
 import StatusFooter from "./components/StatusFooter";
+
+const REPO_URL = "https://github.com/hanjennings1/Calm-Before";
 
 /** Turn a Promise.allSettled result into { data, error } for one dashboard section. */
 function toSection(result) {
@@ -99,32 +100,42 @@ function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <header className="bg-aubergine text-paper">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 sm:px-6">
+      {/* Thin brand strip */}
+      <div className="bg-aubergine text-paper">
+        <p className="mx-auto max-w-6xl px-4 py-2 text-center text-xs font-semibold tracking-[0.2em] uppercase sm:px-6">
+          Know your place. Find your footing.
+        </p>
+      </div>
+
+      <header className="border-b border-line-strong">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <h1>
             <a
               href="/"
-              className="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
+              className="flex items-center gap-3 rounded focus-visible:ring-2 focus-visible:ring-forest focus-visible:outline-none"
             >
               <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-md" />
-              <span className="font-display text-3xl font-bold uppercase tracking-wide">Calm Before</span>
+              <span className="font-display text-3xl font-bold tracking-wide text-forest uppercase">Calm Before</span>
             </a>
           </h1>
-          <p className="font-serif italic text-sand">
-            Know your local disaster risks and get ready before the storm.
-          </p>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded text-sm font-semibold text-ink hover:text-rust-link focus-visible:ring-2 focus-visible:ring-forest focus-visible:outline-none"
+          >
+            View the code ↗<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="max-w-xl">
-          <SearchForm
-            key={searchedZip ?? "empty"}
-            initialZip={searchedZip ?? ""}
-            onSearch={handleSearch}
-            isLoading={status === "loading"}
-          />
-        </div>
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <Hero
+          location={status === "ready" ? dashboard.location : null}
+          zip={searchedZip}
+          onSearch={handleSearch}
+          isLoading={status === "loading"}
+        />
 
         {status === "error" && (
           <p role="alert" className="mt-4 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
@@ -136,20 +147,33 @@ function App() {
 
         {status === "ready" && (
           <>
-            <LocationSummary location={dashboard.location} />
-            <AlertBanner alerts={dashboard.alerts} />
-            <RiskCards risk={dashboard.risk} />
-
-            {/* Chapters 03 and 04 side by side on wide screens */}
-            <div className="grid gap-x-12 lg:grid-cols-2">
-              <DisasterHistory declarations={dashboard.declarations} />
-              <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
+            {/* Rule row between the hero and the guide */}
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-y border-line-strong py-4 text-sm">
+              <p className="text-ink-muted">Getting to know your surroundings is a good first step.</p>
+              <a
+                href="#guide"
+                className="rounded font-semibold text-rust-link hover:underline focus-visible:ring-2 focus-visible:ring-forest focus-visible:outline-none"
+              >
+                Read your guide ↓
+              </a>
             </div>
 
-            <Checklist checklist={dashboard.checklist} />
+            <div id="guide" className="scroll-mt-4">
+              <AlertBanner alerts={dashboard.alerts} />
+              <RiskCards risk={dashboard.risk} />
+
+              {/* Chapters 03 and 04 side by side on wide screens */}
+              <div className="grid gap-x-12 lg:grid-cols-2">
+                <DisasterHistory declarations={dashboard.declarations} />
+                <LocationMap location={dashboard.location} alerts={dashboard.alerts} />
+              </div>
+
+              <Checklist checklist={dashboard.checklist} />
+            </div>
           </>
         )}
       </main>
+
       <StatusFooter />
     </div>
   );
