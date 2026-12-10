@@ -80,6 +80,7 @@ function App() {
   useEffect(() => {
     function handlePopState() {
       const zip = readZipFromUrl();
+      if (zip === searchedZip) return;    // same ZIP (e.g. a #guide link changed only the hash)
       setSearchedZip(zip);
       setError(null);
       setStatus(zip ? "loading" : "idle");
@@ -87,7 +88,7 @@ function App() {
 
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+  }, [searchedZip]);
 
   // A new search from the form
   function handleSearch(zip) {
